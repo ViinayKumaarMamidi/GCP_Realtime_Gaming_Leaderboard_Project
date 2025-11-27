@@ -1,0 +1,14 @@
+### FINAL COMMANS EXECUTED:
+
+-- To build codebase image
+gcloud builds submit --tag gcr.io/corded-guild-477923-h4/gaming-pipeline-flex:latest .
+
+
+## Combined into One Line: 
+
+-- To build Flex Template
+
+gcloud dataflow flex-template build gs://dataflow-templates-gds1/templates/gaming-pipeline-flex.json --image=gcr.io/corded-guild-477923-h4/gaming-pipeline-flex:latest --sdk-language=PYTHON --metadata-file=metadata.json
+
+
+####

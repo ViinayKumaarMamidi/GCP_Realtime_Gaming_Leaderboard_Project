@@ -1,0 +1,62 @@
+{
+    "defaultEnvironment": {},
+    "image": "gcr.io/corded-guild-477923-h4/gaming-pipeline-flex:latest",
+    "metadata": {
+        "description": "Streaming pipeline: Pub/Sub \u2192 Dataflow \u2192 BigQuery + GCS archive",
+        "name": "gaming-events-streaming",
+        "parameters": [
+            {
+                "helpText": "Your GCP project ID (e.g. 'corded-guild-477923-h4')",
+                "isOptional": false,
+                "label": "GCP Project ID",
+                "name": "project",
+                "paramType": "TEXT"
+            },
+            {
+                "helpText": "Dataflow region (e.g. 'us-central1')",
+                "isOptional": false,
+                "label": "Dataflow Region",
+                "name": "region",
+                "paramType": "TEXT"
+            },
+            {
+                "helpText": "GCS path for temporary files (e.g. 'gs://my-bucket/dataflow/tmp')",
+                "isOptional": false,
+                "label": "GCS Temp Location",
+                "name": "temp_location",
+                "paramType": "TEXT"
+            },
+            {
+                "helpText": "GCS path for staging files (e.g. 'gs://my-bucket/dataflow/staging')",
+                "isOptional": false,
+                "label": "GCS Staging Location",
+                "name": "staging_location",
+                "paramType": "TEXT"
+            },
+            {
+                "defaultValue": "gaming-events",
+                "helpText": "Name of the Pub/Sub topic (e.g. 'gaming-events')",
+                "label": "Pub/Sub Topic",
+                "name": "pubsub_topic",
+                "paramType": "TEXT"
+            },
+            {
+                "defaultValue": "gaming",
+                "helpText": "BQ dataset for raw events (e.g. 'gaming')",
+                "label": "BigQuery Dataset",
+                "name": "bq_dataset",
+                "paramType": "TEXT"
+            },
+            {
+                "defaultValue": "raw_events",
+                "helpText": "BQ table for raw events (e.g. 'raw_events')",
+                "label": "BigQuery Raw Table",
+                "name": "bq_raw_table",
+                "paramType": "TEXT"
+            }
+        ]
+    },
+    "sdkInfo": {
+        "language": "PYTHON"
+    }
+}
